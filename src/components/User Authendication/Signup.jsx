@@ -1,0 +1,66 @@
+import { useState } from "react";
+import "./signup.css";
+
+const Signup = () => {
+  const [signup, setSignup] = useState({
+    name: "",
+    email: "",
+    password: "",
+    conformpass: "",
+    code: "",
+  });
+
+  const setData = (e) => {
+    setSignup({ ...signup, [e.target.name]: e.target.value });
+  };
+  const submit = () => {
+    const errors =
+      signup.name == "" ||
+      signup.email == "" ||
+      signup.password == "" ||
+      signup.password != signup.conformpass;
+
+    if (errors) {
+      console.log("error found");
+    }
+  };
+  return (
+    <>
+      <div className="signup">
+        <input
+          type="text"
+          placeholder="sathish"
+          name="name"
+          onChange={setData}
+        />
+        <input
+          type="email"
+          placeholder="sathish120305@gmail.com"
+          onChange={setData}
+          name="email"
+        />
+        <input
+          type="password"
+          placeholder="1234"
+          name="password"
+          onChange={setData}
+        />
+        <input
+          type="password"
+          placeholder="1234"
+          name="conformpass"
+          onChange={setData}
+        />
+        <input
+          type="text"
+          placeholder="secret code"
+          name="code"
+          onChange={setData}
+        />
+        <button onClick={submit}>click</button>
+      </div>
+    </>
+  );
+};
+
+export default Signup;
