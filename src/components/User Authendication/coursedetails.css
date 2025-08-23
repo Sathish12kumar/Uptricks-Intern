@@ -1,0 +1,51 @@
+.course-detail {
+  font-size: 20px;
+  padding: 20px;
+}
+.course-detail .banner {
+  height: 300px;
+  background: red;
+  display: flex;
+  align-items: start;
+  padding-left: 70px;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.banner .info {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 22px;
+}
+.banner .info .box .title {
+  font-weight: bold;
+}
+.course-detail .details {
+  display: grid;
+  grid-template-columns: 1fr 500px;
+}
+.course-detail .non-sticky {
+  padding: 20px;
+}
+.course-detail .sticky {
+  background: green;
+  padding: 20px;
+}
+.course-detail .sticky li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  span {
+    flex-grow: 1;
+    padding: 0 10px;
+  }
+}
+.course-detail .sticky .entroll .mainImg {
+  height: 200px;
+}
+.course-detail .sticky .entroll {
+  height: 500px;
+  border: 2px solid;
+  position: sticky;
+  top: 10px;
+}
