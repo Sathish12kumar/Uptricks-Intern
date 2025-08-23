@@ -1,7 +1,10 @@
 import { useState } from "react";
 import "./signup.css";
+import usePostmap from "../Custom Hooks/usePostmap";
+import axios from "axios";
 
 const Signup = () => {
+  const { getDatas } = usePostmap();
   const [signup, setSignup] = useState({
     name: "",
     email: "",
@@ -20,8 +23,11 @@ const Signup = () => {
       signup.password == "" ||
       signup.password != signup.conformpass;
 
-    if (errors) {
+    if (!errors) {
+      getDatas("login", signup.name, signup.password);
       console.log("error found");
+    } else {
+      console.log("error");
     }
   };
   return (
@@ -59,6 +65,7 @@ const Signup = () => {
         />
         <button onClick={submit}>click</button>
       </div>
+      {/* <a href="./Signin.jsx">signin</a> */}
     </>
   );
 };

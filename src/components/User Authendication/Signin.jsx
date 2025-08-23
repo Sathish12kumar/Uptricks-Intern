@@ -1,22 +1,25 @@
 import React, { useState } from "react";
+import usePostmap from "../Custom Hooks/usePostmap";
 
 const Signin = () => {
-  const [fromData, setFormData] = useState({ email: "", password: "" });
+  const { getDatas } = usePostmap();
+  const [fromData, setFormData] = useState({ name: "", password: "" });
+
   const setData = (e) => {
-    setFormData({ ...fromData, [e.target.name]: [e.target.value] });
+    setFormData({ ...fromData, [e.target.name]: e.target.value });
   };
 
   const sendData = () => {
-    const error = fromData.email === "" || fromData.password === "";
+    const error = fromData.name === "" || fromData.password === "";
 
-    if (error) {
-      console.log("error");
+    if (!error) {
+      getDatas("registor", fromData.name, fromData.password);
     }
   };
 
   return (
     <div className="signin">
-      <input type="email" name="email" placeholder="email" onChange={setData} />
+      <input type="text" name="name" placeholder="email" onChange={setData} />
       <input
         type="password"
         name="password"
