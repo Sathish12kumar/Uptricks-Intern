@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "./signup.css";
 import usePostmap from "../Custom Hooks/usePostmap";
-import axios from "axios";
 
 const Signup = () => {
   const { getDatas } = usePostmap();
