@@ -7,6 +7,7 @@ import Signin from "./User Authendication/Signin";
 import CourseProcess from "./CourseProcess";
 import TestFile from "./Course Process/TestFile";
 import ViedoFile from "./Course Process/ViedoFile";
+import Instructor from "./Instructor";
 
 const AllRouters = () => {
   return (
@@ -20,6 +21,7 @@ const AllRouters = () => {
           <Route path="test" element={<TestFile />} />
           <Route path="block" element={<ViedoFile />} />
         </Route>
+        <Route path="instructor" element={<Instructor />} />
       </Routes>
     </>
   );
