@@ -1,12 +1,12 @@
-import { Children } from "react";
-import "./header.css";
+import "./css/header.css";
 
 const Header = () => {
   const headers = [
     { parent: "home" },
     { parent: "about" },
-    { parent: "pages", Children: ["about us", "instructor", "event"] },
+    { parent: "pages", children: ["about us", "instructor", "event"] },
     { parent: "blog" },
+    { parent: "course" },
     { parent: "contact" },
   ];
 
@@ -16,9 +16,9 @@ const Header = () => {
         {headers.map((item, index) => (
           <li key={index}>
             {item.parent}
-            {item.Children && (
+            {item.children && (
               <ol>
-                {item.Children.map((child, idx) => (
+                {item.children.map((child, idx) => (
                   <li key={idx}>{child}</li>
                 ))}
               </ol>
