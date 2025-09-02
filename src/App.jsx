@@ -13,14 +13,14 @@ const App = () => {
     <div>
       <Header />
       <Home />
-      <About />
-      <Category />
-      <Choosen />
+      {/* <About /> */}
+      {/* <Category /> */}
+      {/* <Choosen /> */}
       <Course />
-      <Question />
+      {/* <Question /> */}
       {/* techer */}
       {/* review */}
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

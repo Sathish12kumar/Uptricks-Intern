@@ -1,0 +1,49 @@
+.course {
+  background: red;
+  font-size: 20px;
+  margin: 10px;
+  border-radius: 10px;
+  padding: 20px;
+}
+.course .courseBox {
+  border: 2px solid;
+  border-radius: 10px;
+  width: 400px;
+  padding: 10px 15px;
+}
+.course .groupCourse {
+  margin: 20px 0;
+}
+.courseBox b {
+  font-size: 15px;
+  display: block;
+  padding-top: 5px;
+}
+.courseBox span {
+  font-weight: bolder;
+  font-size: 22px;
+}
+.course .courseBox p {
+  padding: 10px 0;
+}
+.course .courseBox .inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+.course .courseBox .info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.courseBox img {
+  height: 40px;
+  border-radius: 100%;
+  border: 2px solid;
+  width: 40px;
+}
+.courseBox .info span {
+  font-weight: unset;
+  padding: 0 5px;
+}

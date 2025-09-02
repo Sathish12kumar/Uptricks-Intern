@@ -1,3 +1,84 @@
 .home {
-  height: 100vh;
+  height: calc(100dvh - 80px);
+  padding: 10px;
+  font-size: 20px;
+  position: relative;
+  /* overflow: hidden; */
+  /* background: green; */
+}
+.home .innerBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap-reverse;
+  gap: 30px;
+  background: red;
+  height: 100%;
+  border-radius: 10px;
+}
+.home .innerBox .leftSide {
+  /* background: green; */
+  width: 800px;
+  padding: 20px;
+  margin-left: 20px;
+  display: flex;
+  align-items: start;
+  justify-content: space-around;
+  gap: 10px;
+  flex-direction: column;
+}
+.home .innerBox span {
+  color: green;
+}
+.home .highlight {
+  background: greenyellow;
+  text-transform: uppercase;
+  padding: 10px 15px;
+  width: max-content;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+}
+.home .heading {
+  font-size: 40px;
+  font-weight: bold;
+}
+.home button {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  gap: 10px;
+  font-size: 16px;
+  border-radius: 30px;
+  padding-right: 15px;
+  text-transform: capitalize;
+}
+.home button i {
+  background: gray;
+  height: 35px;
+  width: 35px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home .rightSide {
+  /* background: white; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  /* border: 2px solid; */
+  flex-grow: 1;
+}
+
+.home .outerBox {
+  height: 90px;
+  width: 300px;
+  background: yellow;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  border-top-right-radius: 10px;
+  padding: 10px;
 }

@@ -1,9 +1,10 @@
 .course-detail {
   font-size: 20px;
-  padding: 20px;
+  padding: 15px;
 }
 .course-detail .banner {
-  height: 300px;
+  height: 350px;
+  border-radius: 10px;
   background: red;
   display: flex;
   align-items: start;
@@ -23,29 +24,99 @@
 .course-detail .details {
   display: grid;
   grid-template-columns: 1fr 500px;
+  gap: 20px;
+  padding: 20px 0;
 }
-.course-detail .non-sticky {
-  padding: 20px;
+.course-detail .non-sticky div {
+  padding: 10px 20px;
+  /* background: green; */
+}
+.course-detail .non-sticky button {
+  margin: 15px 0;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.course-detail .non-sticky .about-cd p {
+  padding: 10px 0px;
+
+  span {
+    font-weight: bold;
+    font-size: 25px;
+  }
+}
+.course-detail .non-sticky .about-cd .para {
+  height: 300px;
+  overflow: hidden;
+}
+.course-detail .non-sticky .about-cd .active {
+  height: 100%;
+  transition: 0.3s;
+}
+.course-detail .non-sticky ul {
+  margin-left: 10px;
+  padding: 10px;
+}
+.course-detail .non-sticky li::marker {
+  content: "\f101";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 700;
+}
+.course-detail .non-sticky li {
+  padding: 5px;
+  position: relative;
 }
 .course-detail .sticky {
   background: green;
   padding: 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
 }
-.course-detail .sticky li {
+.course-detail .sticky .entroll li:nth-last-child(1) {
+  border-bottom: none;
+  /* background: white; */
+}
+.course-detail .sticky .entroll li {
   list-style: none;
   display: flex;
   align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid;
   span {
     flex-grow: 1;
     padding: 0 10px;
+    font-size: 20px;
   }
 }
+.course-detail .entroll .icon {
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.course-detail .sticky .entroll ul img {
+  height: 30px;
+  width: 30px;
+}
 .course-detail .sticky .entroll .mainImg {
-  height: 200px;
+  height: 250px;
+  border-radius: 10px;
+  width: 100%;
 }
 .course-detail .sticky .entroll {
-  height: 500px;
   border: 2px solid;
   position: sticky;
   top: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  width: 400px;
+}
+.course-detail .sticky button {
+  padding: 13px 0;
+  width: 100%;
+  border-radius: 40px;
+  font-size: 20px;
+  margin: 10px 0;
 }

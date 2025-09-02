@@ -1,8 +1,37 @@
 .header {
-  background: red;
+  /* background: red; */
+  height: 80px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+}
+.header .logo {
+  font-size: 30px;
 }
 .header ul {
   display: flex;
   align-items: center;
   justify-content: space-around;
+  list-style: none;
+  gap: 10px;
+}
+.header li {
+  text-transform: capitalize;
+}
+.header a {
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: red;
+}
+.header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  font-size: 20px;
+  border-radius: 10px;
 }

@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import "./coursedetails.css";
+import useGetmap from "../Custom Hooks/useGetmap";
 const CourseDetails = () => {
   const icons = [
     { icon: <i className="fa-regular fa-circle-play"></i> },
@@ -21,7 +23,13 @@ const CourseDetails = () => {
     { name: "Final Project: Create a digital marketing plan" },
     { name: "Certificate of Completion issued upon scoring 70% or higher" },
   ];
+  const { getwithPath } = useGetmap();
+  const [detail, setDetails] = useState(false);
+  const [review, setReview] = useState([]);
 
+  useEffect(() => {
+    getwithPath("data/review?size=3");
+  }, []);
   return (
     <>
       <div className="course-detail">
@@ -38,42 +46,85 @@ const CourseDetails = () => {
 
         <div className="details">
           <div className="non-sticky">
-            <div className="about">
+            <div className="about-cd">
               <h2>About course</h2>
-              <p>
-                <span>course name</span>Video Editing in Premiere is an in-depth
-                course designed to help you master the art of video editing
-                using Adobe Premiere Pro, one of the most powerful and widely
-                used video editing software. Whether you’re a beginner or an
-                intermediate editor, this course will equip you with the skills
-                and knowledge to create professional-quality videos for various
-                purposes, from YouTube content to cinematic projects. Through
-                step-by-step lessons and practical projects, you’ll explore the
-                entire video editing workflow—from importing and organizing
-                footage to applying effects, transitions, and color grading.
-                You’ll also learn advanced techniques like audio enhancement,
-                motion graphics integration, and exporting videos in the best
-                formats for different platforms.
-              </p>
-              <p>
-                This masterclass is perfect for aspiring video editors, content
-                creators, and professionals who want to take their video editing
-                skills to the next level. By the end of the course, you’ll have
-                the expertise to craft stunning videos that captivate audiences
-                and tell compelling stories.
-              </p>
+              <main className={`para ${detail ? "active" : ""}`}>
+                <p>
+                  <span>Course Name:</span>
+                  <strong>Video Editing in Premiere</strong> is a comprehensive,
+                  hands-on training program meticulously crafted to teach you
+                  the complete video editing process using Adobe Premiere Pro—an
+                  industry-standard software trusted by filmmakers, YouTubers,
+                  video marketers, and creative professionals worldwide. Whether
+                  you’re an absolute beginner or someone with basic editing
+                  experience, this course will take you through every essential
+                  aspect of video production, equipping you with the creative
+                  and technical skills needed to produce high-quality,
+                  professional-grade videos.
+                </p>
+                <p>
+                  In this all-in-one video editing course, you’ll learn how to
+                  import, organize, and manage raw footage efficiently; how to
+                  trim and assemble video clips on the timeline; and how to
+                  apply smooth transitions, text overlays, and eye-catching
+                  visual effects. You’ll also master essential tools for color
+                  correction and color grading to enhance the visual mood of
+                  your videos, ensuring they look polished and cinematic.
+                </p>
+                <p>
+                  As part of the training, you'll dive into audio editing,
+                  learning how to clean up noisy sound, balance audio levels,
+                  and add background music, voiceovers, and sound effects for an
+                  immersive viewer experience. You’ll also get introduced to
+                  motion graphics and animation tools within Adobe Premiere Pro
+                  and Adobe After Effects to elevate your video projects with
+                  professional titles, lower thirds, intros, and outros.
+                </p>
+                <p>
+                  This masterclass is ideal for aspiring video editors, digital
+                  content creators, vloggers, social media influencers, small
+                  business owners, filmmakers, freelancers, and marketing
+                  professionals who want to produce high-impact videos for
+                  platforms like YouTube, Instagram, TikTok, Facebook, and
+                  corporate use. Whether you're creating travel vlogs,
+                  tutorials, promo videos, wedding films, documentaries, or
+                  short films, this course provides a solid foundation and
+                  advanced techniques to bring your creative vision to life.
+                </p>
+                <p>
+                  By the end of this course, you'll not only have a deep
+                  understanding of Adobe Premiere Pro’s features and workflow
+                  but also a portfolio of edited projects that showcase your
+                  ability to tell compelling stories through video. You'll gain
+                  the confidence to work on real-world editing projects and
+                  explore career opportunities in video production, content
+                  creation, and multimedia storytelling.
+                </p>
+              </main>
+              <button
+                onClick={() => (detail ? setDetails(false) : setDetails(true))}
+              >
+                show {!detail ? "more" : "less"}
+              </button>
             </div>
             <div className="format">
               <h2>Course Module</h2>
-              {courseModules.map((li, id) => (
-                <li key={id}>{li.name}</li>
-              ))}
+              <ul>
+                {courseModules.map((li, id) => (
+                  <li key={id}>{li.name}</li>
+                ))}
+              </ul>
             </div>
             <div className="assessment">
               <h2>Assessment & Certificate</h2>
-              {Assessment.map((li, id) => (
-                <li key={id}>{li.name}</li>
-              ))}
+              <ul>
+                {Assessment.map((li, id) => (
+                  <li key={id}>{li.name}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="review">
+              <h2>Reviews</h2>
             </div>
           </div>
           <div className="sticky">
@@ -82,17 +133,16 @@ const CourseDetails = () => {
                 src="https://greggvanourek.com/wp-content/uploads/2023/08/Nature-path-by-water-trees-and-mountains-AdobeStock_291242770-scaled.jpeg"
                 className="mainImg"
               />
+              <button>Start learning</button>
               <ul>
                 {icons.map((li, id) => (
                   <li key={id}>
-                    {/* <img src={li.icon} /> */}
                     <div className="icon">{li.icon}</div>
                     <span>name</span>
                     <div className="num">90</div>
                   </li>
                 ))}
               </ul>
-              <button>Start learning</button>
             </div>
           </div>
         </div>
